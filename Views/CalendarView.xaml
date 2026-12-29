@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.CalendarView">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16,14,16,28" Spacing="16" MaximumWidthRequest="560" HorizontalOptions="Fill">
+            <!-- Header & Month Controls -->
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                    <Label Text="MONTHLY ROUTINE" FontSize="10" CharacterSpacing="1.6" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                    <Label x:Name="MonthTitleLabel" Text="November 2026" FontSize="22" FontAttributes="Bold" TextColor="#F4F8FF" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Today" Clicked="OnJumpTodayClicked" BackgroundColor="#162339" TextColor="#8BD8FF" FontSize="11" FontAttributes="Bold" Padding="11,8" CornerRadius="10" VerticalOptions="Center" />
+                <Button Grid.Column="2" Text="‹" Clicked="OnPrevMonthClicked" WidthRequest="38" HeightRequest="38" Padding="0" FontSize="22" BackgroundColor="#162339" TextColor="#F4F8FF" CornerRadius="11" VerticalOptions="Center" />
+                <Button Grid.Column="3" Text="›" Clicked="OnNextMonthClicked" WidthRequest="38" HeightRequest="38" Padding="0" FontSize="22" BackgroundColor="#162339" TextColor="#F4F8FF" CornerRadius="11" VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Calendar Card -->
+            <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="12,14">
+                <VerticalStackLayout Spacing="8">
+                    <!-- Weekday Labels -->
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="4">
+                        <Label Text="MON" Grid.Column="0" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="TUE" Grid.Column="1" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="WED" Grid.Column="2" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="THU" Grid.Column="3" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="FRI" Grid.Column="4" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="SAT" Grid.Column="5" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                        <Label Text="SUN" Grid.Column="6" HorizontalTextAlignment="Center" FontSize="9" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#6F85A3" />
+                    </Grid>
+
+                    <!-- Dynamic Month Days Grid -->
+                    <Grid x:Name="DaysGrid" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="5" RowSpacing="5" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selected Day Summary & Seal Bar -->
+            <Border Background="#111A2B" Stroke="#3372D7FF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="SELECTED SCHEDULE" FontSize="9" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                            <Label x:Name="SelectedDateLabel" Text="Sunday, 29 Nov 2026" FontSize="17" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label x:Name="SelectedSummaryLabel" Text="0 of 5 tasks planned" FontSize="11" TextColor="#9EB2CC" />
+                        </VerticalStackLayout>
+                        <Button x:Name="SealDayBtn" Grid.Column="1" Text="🔒 Seal Day" Clicked="OnToggleSealClicked" BackgroundColor="#162D4B" TextColor="#8BD8FF" FontAttributes="Bold" FontSize="11" Padding="12,8" CornerRadius="10" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Button Text="+ Schedule Task on This Date" Clicked="OnAddOnSelectedDateClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="12" CornerRadius="12" Padding="12,10" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selected Date Task Cards -->
+            <VerticalStackLayout x:Name="SelectedDayTasksContainer" Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

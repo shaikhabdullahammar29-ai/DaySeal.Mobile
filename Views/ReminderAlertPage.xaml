@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.ReminderAlertPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#050914">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050914" Offset="0.0" />
+            <GradientStop Color="#0A1A30" Offset="0.55" />
+            <GradientStop Color="#060E1C" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <Grid Padding="20,28,20,28" VerticalOptions="Fill">
+            <VerticalStackLayout x:Name="AlertStack"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Fill"
+                                 MaximumWidthRequest="520"
+                                 Spacing="18">
+
+                <!-- Top Eyebrow Pill -->
+                <Border Background="#2272D7FF"
+                        Stroke="#5572D7FF"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 50"
+                        Padding="14,7"
+                        HorizontalOptions="Center">
+                    <Label x:Name="BadgeLabel"
+                           Text="● SCHEDULED TASK REMINDER"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           CharacterSpacing="1.1"
+                           TextColor="#72D7FF" />
+                </Border>
+
+                <!-- Main Task Card -->
+                <Border Background="#111A2B"
+                        Stroke="#3A72D7FF"
+                        StrokeThickness="1.2"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="22,24">
+                    <VerticalStackLayout Spacing="14">
+                        <Label x:Name="TaskTitleLabel"
+                               Text="Task Reminder"
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               TextColor="#F4F8FF"
+                               LineHeight="1.15" />
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Border Background="#162944" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="12,7">
+                                <Label x:Name="ScheduleChipLabel" Text="Scheduled 5:00 PM" FontSize="13" FontAttributes="Bold" TextColor="#72D7FF" />
+                            </Border>
+                            <Border Background="#13342E" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="12,7">
+                                <Label x:Name="DurationChipLabel" Text="30 min focus" FontSize="13" FontAttributes="Bold" TextColor="#49E1A3" />
+                            </Border>
+                        </HorizontalStackLayout>
+
+                        <Label x:Name="NotesLabel"
+                               IsVisible="False"
+                               FontSize="13"
+                               TextColor="#9EB2CC"
+                               LineHeight="1.35" />
+
+                        <Label x:Name="PromptLabel"
+                               Text="Your countdown begins only when you tap ACCEPT."
+                               FontSize="13"
+                               TextColor="#6F85A3" />
+
+                        <!-- Interactive ACCEPT & SKIP Buttons -->
+                        <VerticalStackLayout x:Name="ButtonsContainer" Spacing="10" Margin="0,6,0,0">
+                            <!-- ACCEPT Button with Glow & VisualStateManager -->
+                            <Grid x:Name="AcceptContainer">
+                                <Border x:Name="AcceptGlowHalo"
+                                        BackgroundColor="#5F16A34A"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 20"
+                                        Opacity="0"
+                                        InputTransparent="True" />
+                                <Border x:Name="AcceptButtonBorder"
+                                        BackgroundColor="#132640"
+                                        Stroke="#5A72D7FF"
+                                        StrokeThickness="1.2"
+                                        StrokeShape="RoundRectangle 16"
+                                        HeightRequest="60"
+                                        Margin="5">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnAcceptTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup Name="CommonStates">
+                                            <VisualState Name="Normal" />
+                                            <VisualState Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#72D7FF" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Scale" Value="0.96" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="AcceptStagingGreen">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#A049E1A3" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="AcceptConfirmedBlack">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#55FFFFFF" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="Disabled" />
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                                        <GraphicsView x:Name="AcceptSymbolView" WidthRequest="22" HeightRequest="22" IsVisible="False" VerticalOptions="Center" />
+                                        <Label x:Name="AcceptButtonLabel"
+                                               Text="ACCEPT"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               CharacterSpacing="0.9"
+                                               TextColor="#FFFFFF"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <!-- SKIP Button with Glow & VisualStateManager -->
+                            <Grid x:Name="SkipContainer">
+                                <Border x:Name="SkipGlowHalo"
+                                        BackgroundColor="#5AFACC15"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 20"
+                                        Opacity="0"
+                                        InputTransparent="True" />
+                                <Border x:Name="SkipButtonBorder"
+                                        BackgroundColor="#172233"
+                                        Stroke="#38FFFFFF"
+                                        StrokeThickness="1.2"
+                                        StrokeShape="RoundRectangle 16"
+                                        HeightRequest="60"
+                                        Margin="5">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSkipTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup Name="CommonStates">
+                                            <VisualState Name="Normal" />
+                                            <VisualState Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#66FFFFFF" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Scale" Value="0.96" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="SkipStagingYellow">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#B4FDE047" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="SkipConfirmedRed">
+                                                <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="#A0FCA5A5" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="Disabled" />
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                                        <GraphicsView x:Name="SkipSymbolView" WidthRequest="22" HeightRequest="22" IsVisible="False" VerticalOptions="Center" />
+                                        <Label x:Name="SkipButtonLabel"
+                                               Text="SKIP"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               CharacterSpacing="0.9"
+                                               TextColor="#DCE8F7"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <!-- Active Task Live Countdown Panel -->
+                        <Border x:Name="ActiveCountdownCard"
+                                IsVisible="False"
+                                Background="#0E2230"
+                                Stroke="#5549E1A3"
+                                StrokeThickness="1.2"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="18,20"
+                                Margin="0,8,0,0">
+                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                <Label x:Name="ActiveStatusLabel"
+                                       Text="● TASK IN PROGRESS"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       CharacterSpacing="1.1"
+                                       TextColor="#49E1A3"
+                                       HorizontalOptions="Center" />
+                                <Label x:Name="CountdownValueLabel"
+                                       Text="30:00"
+                                       FontSize="44"
+                                       FontAttributes="Bold"
+                                       FontFamily="monospace"
+                                       TextColor="#F4F8FF"
+                                       HorizontalOptions="Center" />
+                                <Label x:Name="ExpectedEndLabel"
+                                       Text="Ends at 5:30 PM"
+                                       FontSize="13"
+                                       TextColor="#9EB2CC"
+                                       HorizontalOptions="Center" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,12,0,0">
+                                    <Button Grid.Column="0" Text="Open Focus Mode" Clicked="OnOpenFocusClicked" BackgroundColor="#16364E" TextColor="#72D7FF" FontAttributes="Bold" FontSize="13" CornerRadius="12" Padding="12,10" />
+                                    <Button Grid.Column="1" Text="Close Alert" Clicked="OnCloseAlertClicked" BackgroundColor="#192436" TextColor="#9EB2CC" FontAttributes="Bold" FontSize="13" CornerRadius="12" Padding="12,10" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Skipped Confirmation Banner -->
+                        <Border x:Name="SkippedBanner"
+                                IsVisible="False"
+                                Background="#30161E"
+                                Stroke="#66DC2626"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="16,14"
+                                Margin="0,6,0,0">
+                            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label x:Name="SkippedDetailLabel"
+                                       Text="Task skipped · All future reminders cancelled."
+                                       FontSize="13"
+                                       TextColor="#FECACA"
+                                       HorizontalTextAlignment="Center" />
+                                <Button Text="Close" Clicked="OnCloseAlertClicked" BackgroundColor="#221822" TextColor="#F4F8FF" FontAttributes="Bold" FontSize="12" CornerRadius="10" Padding="16,8" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

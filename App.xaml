@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="DeepBg">#050914</Color>
+            <Color x:Key="CardColor">#111A2B</Color>
+            <Color x:Key="ElevatedCard">#162339</Color>
+            <Color x:Key="GlassStroke">#28FFFFFF</Color>
+            <Color x:Key="LineColor">#34465F</Color>
+
+            <Color x:Key="PageText">#F4F8FF</Color>
+            <Color x:Key="MutedText">#9EB2CC</Color>
+            <Color x:Key="SubtleText">#6F85A3</Color>
+
+            <Color x:Key="AccentBlue">#72D7FF</Color>
+            <Color x:Key="AccentPrimary">#72D7FF</Color>
+            <Color x:Key="AccentSecondary">#4E9BFF</Color>
+            <Color x:Key="AccentSoftFill">#162D4B</Color>
+
+            <Color x:Key="SuccessMint">#49E1A3</Color>
+            <Color x:Key="WarningAmber">#F9CB4B</Color>
+            <Color x:Key="DangerRose">#FF7087</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

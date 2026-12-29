@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.HomeView">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16,14,16,28" Spacing="16" MaximumWidthRequest="560" HorizontalOptions="Fill">
+            <!-- 1. Top Greeting & Live Date/Clock -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                    <Label x:Name="GreetingLabel" Text="Good morning" FontSize="12" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                    <Label x:Name="DateLabel" Text="Monday, 29 November" FontSize="22" FontAttributes="Bold" TextColor="#F4F8FF" LineBreakMode="TailTruncation" />
+                    <Label x:Name="LiveClockLabel" Text="3:25 PM · Ready to build momentum" FontSize="12" TextColor="#9EB2CC" />
+                </VerticalStackLayout>
+
+                <Border Grid.Column="1" Background="#162339" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="12,8" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="1" HorizontalOptions="Center">
+                        <Label x:Name="DayNumLabel" Text="29" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" HorizontalTextAlignment="Center" />
+                        <Label x:Name="MonthShortLabel" Text="NOV" FontSize="9" CharacterSpacing="1.2" FontAttributes="Bold" TextColor="#9EB2CC" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Permission Health Warning Banner (Shown only when Notifications or Exact Alarms are disabled) -->
+            <Border x:Name="PermissionWarningCard" IsVisible="False" Background="#362417" Stroke="#F9CB4B" StrokeThickness="1.2" StrokeShape="RoundRectangle 16" Padding="14,10">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOpenPermissionsClicked" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="⚠️ Background Alarms Need Attention" FontSize="12" FontAttributes="Bold" TextColor="#F9CB4B" />
+                        <Label x:Name="PermissionWarningDetail" Text="Enable Notifications and Exact Alarms so reminders wake your phone." FontSize="11" TextColor="#FCE8B2" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="Fix →" FontSize="12" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- 2. Daily Progress Visualization Card -->
+            <Border Background="#111A2B" Stroke="#3372D7FF" StrokeThickness="1.2" StrokeShape="RoundRectangle 22" Padding="16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <!-- Circular Daily Progress Ring -->
+                    <Grid WidthRequest="84" HeightRequest="84" VerticalOptions="Center">
+                        <GraphicsView x:Name="DailyRingView" WidthRequest="84" HeightRequest="84" />
+                        <Label x:Name="DailyPercentLabel" Text="0%" FontSize="17" FontAttributes="Bold" TextColor="#F4F8FF" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Counters & Status -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                            <VerticalStackLayout Grid.Column="0" Spacing="1">
+                                <Label x:Name="TotalStatLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#F4F8FF" />
+                                <Label Text="TOTAL" FontSize="9" CharacterSpacing="0.9" TextColor="#6F85A3" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                <Label x:Name="CompletedStatLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#49E1A3" />
+                                <Label Text="DONE" FontSize="9" CharacterSpacing="0.9" TextColor="#6F85A3" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="1">
+                                <Label x:Name="PendingStatLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                                <Label Text="PENDING" FontSize="9" CharacterSpacing="0.9" TextColor="#6F85A3" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Label x:Name="StreakLabel" Text="🔥 0-day seal streak" FontSize="11" TextColor="#9EB2CC" VerticalOptions="Center" />
+                            <Border x:Name="SealedPill" Grid.Column="1" Background="#162339" Padding="9,4" StrokeShape="RoundRectangle 8">
+                                <Label x:Name="SealedPillLabel" Text="Planning" FontSize="10" FontAttributes="Bold" TextColor="#9EB2CC" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- 3. Active Focus Task Indicator (Visible when a task timer is running or paused) -->
+            <Border x:Name="ActiveTaskBanner" IsVisible="False" Background="#11273F" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" Padding="16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOpenActiveFocusClicked" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                        <Label x:Name="ActiveBannerBadge" Text="🔥 ACTIVE FOCUS SESSION" FontSize="9" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                        <Label x:Name="ActiveBannerTitle" Text="Study Routine" FontSize="17" FontAttributes="Bold" TextColor="#F4F8FF" LineBreakMode="TailTruncation" />
+                        <Label x:Name="ActiveBannerSub" Text="Remaining: 28:12" FontSize="12" TextColor="#49E1A3" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Focus →" Clicked="OnOpenActiveFocusClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="12" Padding="14,9" CornerRadius="12" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- 4. Next Upcoming Task Spotlight -->
+            <Border x:Name="NextUpcomingCard" IsVisible="False" Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnNextUpcomingDetailsClicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="NextUpcomingEyebrow" Text="NEXT UPCOMING" FontSize="9" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="#F9CB4B" />
+                        <Label x:Name="NextUpcomingTimeLabel" Grid.Column="1" Text="6:00 PM · 30m" FontSize="11" FontAttributes="Bold" TextColor="#9EB2CC" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label x:Name="NextUpcomingTitle" Text="Evening Workout" FontSize="16" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        <Button Grid.Column="1" Text="▶ Accept" Clicked="OnQuickAcceptNextClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontAttributes="Bold" FontSize="11" Padding="12,7" CornerRadius="10" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 5. Today's Tasks Header + Quick Add CTA -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="1">
+                    <Label Text="TODAY'S SCHEDULE" FontSize="10" CharacterSpacing="1.5" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                    <Label x:Name="TodayCountSubtitle" Text="0 of 5 tasks planned" FontSize="12" TextColor="#9EB2CC" />
+                </VerticalStackLayout>
+                <Button x:Name="QuickTestTaskBtn" Grid.Column="1" Text="⚡ 1m Test" Clicked="OnQuickTestTaskClicked" BackgroundColor="#162339" TextColor="#8BD8FF" FontAttributes="Bold" FontSize="11" Padding="11,9" CornerRadius="12" VerticalOptions="Center" />
+                <Button x:Name="AddTaskButton" Grid.Column="2" Text="+ Add Task" Clicked="OnAddTaskClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="12" Padding="14,9" CornerRadius="12" VerticalOptions="Center" />
+            </Grid>
+
+            <!-- 6. Task Cards List -->
+            <VerticalStackLayout x:Name="TodayTasksContainer" Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

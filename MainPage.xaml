@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:DaySeal.Mobile.Views"
+             x:Class="DaySeal.Mobile.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#050914">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050914" Offset="0.0" />
+            <GradientStop Color="#0A1B30" Offset="0.50" />
+            <GradientStop Color="#060E1C" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Main Tab Viewport (Pages 2, 3, 7, 8) -->
+        <Grid x:Name="TabViewport" Grid.Row="0">
+            <views:HomeView x:Name="HomeViewHost" IsVisible="True" />
+            <views:CalendarView x:Name="CalendarViewHost" IsVisible="False" />
+            <views:InsightsView x:Name="InsightsViewHost" IsVisible="False" />
+            <views:SettingsView x:Name="SettingsViewHost" IsVisible="False" />
+        </Grid>
+
+        <!-- Bottom Navigation Bar -->
+        <Border Grid.Row="1"
+                Background="#0A1324"
+                Stroke="#22FFFFFF"
+                StrokeThickness="1"
+                Padding="8,8,8,12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="22,22,0,0" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="4" MaximumWidthRequest="560" HorizontalOptions="Fill">
+                <!-- Tab 0: Home -->
+                <Border x:Name="NavHomeBorder" Grid.Column="0" BackgroundColor="#162D4B" StrokeShape="RoundRectangle 14" Padding="6,7">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectHomeTab" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="NavHomeIcon" Text="🏠" FontSize="18" HorizontalTextAlignment="Center" />
+                        <Label x:Name="NavHomeText" Text="Home" FontSize="10" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 1: Calendar -->
+                <Border x:Name="NavCalendarBorder" Grid.Column="1" BackgroundColor="Transparent" StrokeShape="RoundRectangle 14" Padding="6,7">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectCalendarTab" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="NavCalendarIcon" Text="📅" FontSize="18" HorizontalTextAlignment="Center" />
+                        <Label x:Name="NavCalendarText" Text="Calendar" FontSize="10" TextColor="#8AA3C0" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 2: Insights -->
+                <Border x:Name="NavInsightsBorder" Grid.Column="2" BackgroundColor="Transparent" StrokeShape="RoundRectangle 14" Padding="6,7">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectInsightsTab" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="NavInsightsIcon" Text="📊" FontSize="18" HorizontalTextAlignment="Center" />
+                        <Label x:Name="NavInsightsText" Text="Insights" FontSize="10" TextColor="#8AA3C0" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 3: Settings -->
+                <Border x:Name="NavSettingsBorder" Grid.Column="3" BackgroundColor="Transparent" StrokeShape="RoundRectangle 14" Padding="6,7">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectSettingsTab" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="NavSettingsIcon" Text="⚙️" FontSize="18" HorizontalTextAlignment="Center" />
+                        <Label x:Name="NavSettingsText" Text="Settings" FontSize="10" TextColor="#8AA3C0" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Page 1: Animated Splash & Onboarding Overlay -->
+        <views:SplashOnboardingView x:Name="SplashOnboardingOverlay"
+                                    Grid.RowSpan="2"
+                                    ZIndex="50"
+                                    IsVisible="True" />
+    </Grid>
+</ContentPage>

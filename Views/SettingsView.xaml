@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.SettingsView">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16,14,16,32" Spacing="16" MaximumWidthRequest="560" HorizontalOptions="Fill">
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="SYSTEM &amp; PREFERENCES" FontSize="10" CharacterSpacing="1.6" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                <Label Text="Settings &amp; Permissions" FontSize="24" FontAttributes="Bold" TextColor="#F4F8FF" />
+                <Label Text="Configure Android alarm reliability, sound, and visual preferences." FontSize="12" TextColor="#9EB2CC" />
+            </VerticalStackLayout>
+
+            <!-- 1. Notification & Alarm Setup Center -->
+            <Border Background="#111A2B" Stroke="#3372D7FF" StrokeThickness="1.2" StrokeShape="RoundRectangle 22" Padding="16">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="ANDROID PERMISSION HEALTH" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                            <Label Text="Required for alarms when closed or locked" FontSize="11" TextColor="#9EB2CC" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Refresh" Clicked="OnRefreshPermissionsClicked" BackgroundColor="#162339" TextColor="#8BD8FF" FontSize="11" Padding="10,6" CornerRadius="9" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Row A: Notifications Permission -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Notifications" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="NotifStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="POST_NOTIFICATIONS (Android 13+) allows audible reminder alerts and completion banners." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Configure" Clicked="OnConfigureNotifsClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row B: Exact Alarms -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Exact Alarms" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="ExactAlarmStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="SCHEDULE_EXACT_ALARM lets Android wake the device precisely at scheduled times in Doze mode." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Allow" Clicked="OnConfigureExactAlarmsClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row B2: Full-Screen Reminder Display -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Full-Screen Alerts" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="FullScreenStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="USE_FULL_SCREEN_INTENT wakes the screen with full-screen ACCEPT/SKIP controls on Android 8.1+ and 14+." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Check" Clicked="OnConfigureFullScreenClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row C: Battery Optimization -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Battery Restrictions" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="BatteryStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="Battery optimization &amp; Power Saver state. Use App Info if Adaptive Battery defers reminders." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Settings" Clicked="OnConfigureBatteryClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row D: Background Restriction & Standby State -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Background Execution" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="BgRestrictionStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label x:Name="StandbyAndReceiversDetailLabel" Text="Standby bucket &amp; receiver registration" FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="App Info" Clicked="OnOpenAppInfoClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row E: Universal Readiness & Full Diagnostic -->
+                    <Border Background="#0B1322" Stroke="#22FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="3">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Universal Health" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" VerticalOptions="Center" />
+                                    <Label x:Name="UniversalStatusLabel" Text="Checking..." FontSize="11" FontAttributes="Bold" TextColor="#F9CB4B" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label x:Name="UniversalHealthSummaryLabel" Text="Receivers, alarm restoration, channels, and permissions." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Diagnose" Clicked="OnInspectUniversalDiagnosticsClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="11,7" CornerRadius="10" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Live Alarm Test -->
+                    <Button x:Name="TestAlarmButton" Text="🔔 Send 10-Second Live Alarm Test" Clicked="OnSendTestAlarmClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="12" CornerRadius="12" Padding="12" />
+
+                    <!-- Manufacturer & Force Stop Guidance -->
+                    <Border Background="#0E1728" Stroke="#1FFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label x:Name="OemGuidanceHeaderLabel" Text="OEM BACKGROUND GUIDANCE &amp; ANDROID RULES" FontSize="9" CharacterSpacing="1.1" FontAttributes="Bold" TextColor="#9EB2CC" />
+                            <Label x:Name="OemGuidanceIntroLabel" Text="Background reliability depends on Android battery optimization and device manufacturer permissions." FontSize="11" TextColor="#BFD0E6" LineHeight="1.25" IsVisible="False" />
+                            <Label x:Name="OemGuidanceBodyLabel" Text="• Samsung / Pixel: Set App Battery to 'Unrestricted'.&#10;• Xiaomi / Redmi / Poco: Enable 'Autostart' and 'No restrictions' under Battery Saver.&#10;• Oppo / Realme / Vivo / OnePlus: Allow background activity in App Battery Management.&#10;• Force Stop Note: Using Android Settings → 'Force Stop' halts all receivers on every Android app until you manually reopen DaySeal." FontSize="11" TextColor="#8AA3C0" LineHeight="1.3" />
+                            <Grid x:Name="OemActionButtonsGrid" ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button x:Name="AutoStartButton" Grid.Column="0" Text="Autostart Settings" Clicked="OnConfigureAutoStartClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="10,7" CornerRadius="10" />
+                                <Button x:Name="VendorPowerButton" Grid.Column="1" Text="Bg Power / Whitelist" Clicked="OnConfigureVendorPowerClicked" BackgroundColor="#162D4B" TextColor="{DynamicResource AccentPrimary}" FontSize="11" FontAttributes="Bold" Padding="10,7" CornerRadius="10" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="Inspect Alarm Trace (A–F)" Clicked="OnInspectAlarmLogsClicked" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="11" FontAttributes="Bold" Padding="10,7" CornerRadius="10" />
+                                <Button Grid.Column="1" Text="Clear" Clicked="OnClearAlarmLogsClicked" BackgroundColor="#1B1F30" TextColor="#9EB2CC" FontSize="11" Padding="12,7" CornerRadius="10" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. Audio & Alert Preferences -->
+            <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="AUDIO &amp; HAPTICS" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Reminder Sound Profile" FontSize="12" TextColor="#9EB2CC" />
+                        <Picker x:Name="SoundModePicker" TextColor="#F4F8FF" BackgroundColor="#091221" SelectedIndexChanged="OnPreferenceChanged">
+                            <Picker.Items>
+                                <x:String>Alarm Ringtone (Loudest &amp; Recommended)</x:String>
+                                <x:String>Standard Notification Tone</x:String>
+                                <x:String>Silent (Visual Banner Only)</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Vibration Alerts" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Vibrate on reminders and focus completion" FontSize="11" TextColor="#8AA3C0" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="VibrationSwitch" Grid.Column="1" Toggled="OnVibrationToggled" OnColor="{DynamicResource AccentPrimary}" ThumbColor="#F4F8FF" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. Appearance & Motion -->
+            <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="APPEARANCE &amp; MOTION" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Accent Theme" FontSize="12" TextColor="#9EB2CC" />
+                        <Picker x:Name="ThemePicker" TextColor="#F4F8FF" BackgroundColor="#091221" SelectedIndexChanged="OnPreferenceChanged">
+                            <Picker.Items>
+                                <x:String>Electric Blue (Default)</x:String>
+                                <x:String>Indigo Violet</x:String>
+                                <x:String>Emerald Cyan</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Reduced Motion" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Minimize slide and scale transitions across screens" FontSize="11" TextColor="#8AA3C0" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="ReducedMotionSwitch" Grid.Column="1" Toggled="OnReducedMotionToggled" OnColor="{DynamicResource AccentPrimary}" ThumbColor="#F4F8FF" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 4. Walkthrough & About -->
+            <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="ABOUT DAYSEAL" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                    <Button Text="▶ Replay Interactive Onboarding Guide" Clicked="OnReplayOnboardingClicked" BackgroundColor="#162339" TextColor="#DCE8F7" FontAttributes="Bold" FontSize="12" CornerRadius="12" Padding="12" />
+                    <VerticalStackLayout Spacing="3" Padding="0,4,0,0">
+                        <Label Text="DaySeal Android · Version 1.0 (Build 1)" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" />
+                        <Label Text="Package ID: com.dayseal.app · Target: net10.0-android" FontSize="11" TextColor="#8AA3C0" />
+                        <Label Text="All schedules and analytics are stored privately on-device using atomic local JSON storage." FontSize="11" TextColor="#6F85A3" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

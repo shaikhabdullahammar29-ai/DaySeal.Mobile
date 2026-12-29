@@ -1,0 +1,58 @@
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+artifacts/
+
+# Visual Studio / IDE files
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+*.suo
+*.user
+*.userosscache
+*.userprefs
+*.csproj.user
+[Tt]humbs.db
+.DS_Store
+
+# .NET MAUI / NuGet / Test outputs
+*.nupkg
+*.snupkg
+TestResults/
+*.trx
+*.coverage
+
+# Android packages & signing artifacts (never commit signing keys or compiled binaries)
+*.apk
+*.aab
+*.apks
+*.idsig
+*.dex
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.snk
+*.pem
+*.key
+*.crt
+*.cer
+
+# Environment files & local secrets
+.env
+.env.*
+local.properties
+google-services.json
+secrets.json
+appsettings.*.json
+
+# Backups, logs & temporary files
+*backup*/
+*.backup*
+*.bak
+*.tmp
+*.temp
+*.log

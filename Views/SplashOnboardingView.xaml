@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.SplashOnboardingView"
+             BackgroundColor="#050914">
+    <ContentView.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050914" Offset="0.0" />
+            <GradientStop Color="#0B1C34" Offset="0.52" />
+            <GradientStop Color="#07101F" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentView.Background>
+
+    <Grid>
+        <!-- STAGE A: CINEMATIC SPLASH SCREEN -->
+        <Grid x:Name="SplashStage" IsVisible="True" Padding="24">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="18">
+                <!-- Ambient glow ring behind crest -->
+                <Grid WidthRequest="126" HeightRequest="126" HorizontalOptions="Center">
+                    <Border x:Name="SplashHalo"
+                            WidthRequest="126" HeightRequest="126"
+                            Stroke="#4472D7FF" StrokeThickness="1.5"
+                            Background="#1472D7FF"
+                            StrokeShape="RoundRectangle 38"
+                            Opacity="0" Scale="0.7" />
+                    <Border x:Name="SplashLogoBox"
+                            WidthRequest="100" HeightRequest="100"
+                            Stroke="{DynamicResource AccentPrimary}" StrokeThickness="2"
+                            Background="#0C192E"
+                            StrokeShape="RoundRectangle 30"
+                            HorizontalOptions="Center" VerticalOptions="Center"
+                            Opacity="0" Scale="0.82">
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="-4">
+                            <Label Text="⚡" FontSize="36" HorizontalTextAlignment="Center" />
+                            <Label Text="DS" FontSize="15" FontAttributes="Bold" CharacterSpacing="2.5" TextColor="{DynamicResource AccentPrimary}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout x:Name="SplashTextStack" Spacing="6" Opacity="0" TranslationY="12">
+                    <Label Text="DaySeal" FontSize="34" FontAttributes="Bold" TextColor="#F4F8FF" HorizontalTextAlignment="Center" CharacterSpacing="0.8" />
+                    <Label Text="PLAN · ACCEPT · SEAL" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" HorizontalTextAlignment="Center" CharacterSpacing="2.6" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <Label x:Name="SplashFooter" Text="System-Level Routine Precision" FontSize="11" TextColor="#6F85A3" HorizontalOptions="Center" VerticalOptions="End" Margin="0,0,0,28" Opacity="0" />
+        </Grid>
+
+        <!-- STAGE B: 5-STEP FIRST-TIME ONBOARDING WALKTHROUGH -->
+        <Grid x:Name="OnboardingStage" IsVisible="False" Opacity="0" Padding="18,28,18,24">
+            <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="16" MaximumWidthRequest="480" HorizontalOptions="Center">
+                <!-- Header: Progress & Skip -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="StepCounterLabel" Text="STEP 1 OF 5" FontSize="10" CharacterSpacing="1.8" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                        <Label Text="Welcome to DaySeal" FontSize="13" TextColor="#9EB2CC" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Skip" Clicked="OnSkipClicked" BackgroundColor="#162339" TextColor="#9EB2CC" FontSize="12" Padding="14,7" CornerRadius="12" />
+                </Grid>
+
+                <!-- Step Cards Container -->
+                <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+                    <VerticalStackLayout x:Name="StepContentHost" Spacing="16" VerticalOptions="Center">
+                        <!-- STEP 1 -->
+                        <VerticalStackLayout x:Name="Step1" Spacing="14">
+                            <Border WidthRequest="64" HeightRequest="64" Background="#162D4B" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" HorizontalOptions="Start">
+                                <Label Text="📋" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Create Daily Tasks" FontSize="28" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Plan up to 5 essential routines each day so you stay focused without overwhelm." FontSize="14" TextColor="#9EB2CC" LineHeight="1.4" />
+                            <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="DAILY STRUCTURE" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                                    <Label Text="• Focused maximum of 5 daily tasks" FontSize="13" TextColor="#DCE8F7" />
+                                    <Label Text="• Organize across any date on your Calendar" FontSize="13" TextColor="#DCE8F7" />
+                                    <Label Text="• Seal completed days to build your streak" FontSize="13" TextColor="#49E1A3" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- STEP 2 -->
+                        <VerticalStackLayout x:Name="Step2" Spacing="14" IsVisible="False">
+                            <Border WidthRequest="64" HeightRequest="64" Background="#162D4B" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" HorizontalOptions="Start">
+                                <Label Text="⏱️" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Assign Time &amp; Duration" FontSize="28" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Pick exact start reminder times alongside personalized work durations for every task." FontSize="14" TextColor="#9EB2CC" LineHeight="1.4" />
+                            <Border Background="#111A2B" Stroke="#3349E1A3" StrokeThickness="1.5" StrokeShape="RoundRectangle 18" Padding="16">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="KEY DISTINCTION" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="#49E1A3" />
+                                    <Label Text="🔔 Reminder Time = When your phone rings." FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" />
+                                    <Label Text="⏱ Duration = How long you focus after accepting." FontSize="13" FontAttributes="Bold" TextColor="#72D7FF" />
+                                    <Label Text="Your duration never drains while the notification sits unread." FontSize="12" TextColor="#9EB2CC" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- STEP 3 -->
+                        <VerticalStackLayout x:Name="Step3" Spacing="14" IsVisible="False">
+                            <Border WidthRequest="64" HeightRequest="64" Background="#162D4B" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" HorizontalOptions="Start">
+                                <Label Text="🔔" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Receive Reliable Reminders" FontSize="28" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="DaySeal uses native Android system alarms so reminders fire even when the app is swiped away or your phone is locked." FontSize="14" TextColor="#9EB2CC" LineHeight="1.4" />
+                            <Border Background="#111A2B" Stroke="#33F9CB4B" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="5-MINUTE PERSISTENCE" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="#F9CB4B" />
+                                    <Label Text="6:00 PM → First alarm alert" FontSize="13" TextColor="#F4F8FF" />
+                                    <Label Text="6:05 PM → Follow-up reminder if ignored" FontSize="13" TextColor="#DCE8F7" />
+                                    <Label Text="Repeats every 5 min until you press ACCEPT or SKIP." FontSize="12" FontAttributes="Bold" TextColor="#F9CB4B" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- STEP 4 -->
+                        <VerticalStackLayout x:Name="Step4" Spacing="14" IsVisible="False">
+                            <Border WidthRequest="64" HeightRequest="64" Background="#173C32" Stroke="#49E1A3" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" HorizontalOptions="Start">
+                                <Label Text="▶" FontSize="30" TextColor="#49E1A3" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Press ACCEPT to Begin" FontSize="28" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Tap ACCEPT directly from the notification shade or in-app dashboard to stop repeat alerts and launch Focus Mode." FontSize="14" TextColor="#9EB2CC" LineHeight="1.4" />
+                            <Border Background="#111A2B" Stroke="#3372D7FF" StrokeThickness="1.5" StrokeShape="RoundRectangle 18" Padding="16">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="WALL-CLOCK ACCURACY" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="#72D7FF" />
+                                    <Label Text="• Full countdown begins upon ACCEPT" FontSize="13" TextColor="#F4F8FF" />
+                                    <Label Text="• Minimize or lock your screen without losing seconds" FontSize="13" TextColor="#DCE8F7" />
+                                    <Label Text="• Fires 'DaySeal: TASK COMPLETED!' when done" FontSize="13" TextColor="#49E1A3" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- STEP 5 -->
+                        <VerticalStackLayout x:Name="Step5" Spacing="14" IsVisible="False">
+                            <Border WidthRequest="64" HeightRequest="64" Background="#173C32" Stroke="#49E1A3" StrokeThickness="1.5" StrokeShape="RoundRectangle 20" HorizontalOptions="Start">
+                                <Label Text="🛡️" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Complete &amp; Track Progress" FontSize="28" FontAttributes="Bold" TextColor="#F4F8FF" />
+                            <Label Text="Review daily completion rates, 7-day charts, and history in Insights — and grant notification access so alarms ring reliably." FontSize="14" TextColor="#9EB2CC" LineHeight="1.4" />
+                            <Border Background="#162339" Stroke="#4472D7FF" StrokeThickness="1.5" StrokeShape="RoundRectangle 18" Padding="16">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="ENABLE SYSTEM REMINDERS" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                                    <Label Text="Allow Android Notifications &amp; Exact Alarms so DaySeal can wake your screen on time." FontSize="12" TextColor="#DCE8F7" />
+                                    <Button x:Name="OnboardingPermissionButton" Text="🔔 Grant Reminder Permissions" Clicked="OnEnablePermissionsClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="13" CornerRadius="12" Padding="14,10" />
+                                    <Label x:Name="OnboardingPermStatusLabel" Text="Status: Ready to configure (can also set later in Settings)" FontSize="11" TextColor="#9EB2CC" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Step Indicator Dots -->
+                <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="Center">
+                    <BoxView x:Name="Dot1" WidthRequest="24" HeightRequest="6" CornerRadius="3" Color="{DynamicResource AccentPrimary}" />
+                    <BoxView x:Name="Dot2" WidthRequest="8" HeightRequest="6" CornerRadius="3" Color="#2C3E57" />
+                    <BoxView x:Name="Dot3" WidthRequest="8" HeightRequest="6" CornerRadius="3" Color="#2C3E57" />
+                    <BoxView x:Name="Dot4" WidthRequest="8" HeightRequest="6" CornerRadius="3" Color="#2C3E57" />
+                    <BoxView x:Name="Dot5" WidthRequest="8" HeightRequest="6" CornerRadius="3" Color="#2C3E57" />
+                </HorizontalStackLayout>
+
+                <!-- Navigation Footer -->
+                <Grid Grid.Row="3" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Button x:Name="BackButton" Grid.Column="0" Text="‹ Back" Clicked="OnBackClicked" BackgroundColor="#162339" TextColor="#9EB2CC" FontAttributes="Bold" FontSize="13" Padding="18,12" CornerRadius="14" IsVisible="False" />
+                    <Button x:Name="NextButton" Grid.Column="1" Text="Continue →" Clicked="OnNextClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="14" Padding="18,12" CornerRadius="14" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentView>

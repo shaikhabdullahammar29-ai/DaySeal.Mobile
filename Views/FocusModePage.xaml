@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.FocusModePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#040812">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#040812" Offset="0.0" />
+            <GradientStop Color="#0B1B33" Offset="0.5" />
+            <GradientStop Color="#050914" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,14,18,22">
+        <!-- Top Minimal Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button Text="‹ Back" Clicked="OnBackClicked" BackgroundColor="#142238" TextColor="#DCE8F7" FontSize="12" FontAttributes="Bold" Padding="14,8" CornerRadius="12" />
+            <Border Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Background="#13253C" Stroke="#3372D7FF" StrokeThickness="1" Padding="12,5" StrokeShape="RoundRectangle 12">
+                <Label x:Name="FocusStatePill" Text="● IN PROGRESS" FontSize="10" FontAttributes="Bold" CharacterSpacing="1.4" TextColor="{DynamicResource AccentPrimary}" />
+            </Border>
+            <BoxView Grid.Column="2" WidthRequest="60" Color="Transparent" />
+        </Grid>
+
+        <!-- Center Sanctuary: Task Name + Circular Countdown Ring + Timestamps -->
+        <ScrollView Grid.Row="1" VerticalOptions="Center">
+            <VerticalStackLayout x:Name="FocusStack" Spacing="20" HorizontalOptions="Center" MaximumWidthRequest="440" Padding="0,10">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="TaskTitleLabel" Text="Focus Session" FontSize="26" FontAttributes="Bold" TextColor="#F4F8FF" HorizontalTextAlignment="Center" LineHeight="1.15" />
+                    <Label x:Name="TaskDescriptionLabel" Text="" FontSize="13" TextColor="#9EB2CC" HorizontalTextAlignment="Center" MaxLines="3" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+
+                <!-- Circular Progress Ring with Centered Countdown -->
+                <Grid x:Name="RingContainer" WidthRequest="272" HeightRequest="272" HorizontalOptions="Center">
+                    <GraphicsView x:Name="ProgressRingView" WidthRequest="272" HeightRequest="272" />
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="4">
+                        <Label x:Name="CountdownLabel" Text="30:00" FontSize="48" FontAttributes="Bold" TextColor="#F4F8FF" HorizontalTextAlignment="Center" CharacterSpacing="1.5" />
+                        <Label x:Name="ProgressPercentLabel" Text="0% elapsed" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Start & Expected Completion Wall-Clock Cards -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border Grid.Column="0" Background="#101B2E" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14,12">
+                        <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                            <Label Text="STARTED AT" FontSize="9" CharacterSpacing="1.2" TextColor="#6F85A3" HorizontalTextAlignment="Center" />
+                            <Label x:Name="StartTimeLabel" Text="—" FontSize="15" FontAttributes="Bold" TextColor="#8BD8FF" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Background="#101B2E" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14,12">
+                        <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                            <Label Text="EXPECTED END" FontSize="9" CharacterSpacing="1.2" TextColor="#6F85A3" HorizontalTextAlignment="Center" />
+                            <Label x:Name="ExpectedEndLabel" Text="—" FontSize="15" FontAttributes="Bold" TextColor="#49E1A3" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="Countdown tracks real wall-clock time. You can minimize or lock your phone safely." FontSize="11" TextColor="#6F85A3" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Action Controls -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,*" ColumnSpacing="10" MaximumWidthRequest="440" HorizontalOptions="Fill">
+            <Button x:Name="PauseResumeButton" Grid.Column="0" Text="⏸ Pause" Clicked="OnPauseResumeClicked" BackgroundColor="#362D1A" TextColor="#F9CB4B" FontAttributes="Bold" FontSize="13" CornerRadius="14" Padding="12,13" />
+            <Button x:Name="ResetButton" Grid.Column="1" Text="↺ Reset" Clicked="OnResetClicked" BackgroundColor="#162339" TextColor="#9EB2CC" FontAttributes="Bold" FontSize="13" CornerRadius="14" Padding="14,13" />
+            <Button x:Name="CompleteButton" Grid.Column="2" Text="✓ Complete" Clicked="OnCompleteClicked" BackgroundColor="#173C32" TextColor="#49E1A3" FontAttributes="Bold" FontSize="13" CornerRadius="14" Padding="12,13" />
+        </Grid>
+    </Grid>
+</ContentPage>

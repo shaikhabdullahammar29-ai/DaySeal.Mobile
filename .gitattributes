@@ -1,0 +1,27 @@
+# Auto-detect text files and normalize line endings to LF in the repository
+* text=auto eol=lf
+
+# Keep Windows scripts as CRLF on checkout
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source, markup, and project files
+*.cs text diff=csharp
+*.xaml text
+*.xml text
+*.csproj text
+*.sln text
+*.slnx text
+*.json text
+*.md text
+*.svg text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DaySeal.Mobile.Views.TaskEditorPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#050914">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050914" Offset="0.0" />
+            <GradientStop Color="#0A1A30" Offset="0.55" />
+            <GradientStop Color="#060E1C" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Custom Glass Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Padding="16,14,16,12" BackgroundColor="#091224">
+            <Button Text="✕" Clicked="OnCancelClicked" WidthRequest="40" HeightRequest="40" Padding="0" FontSize="18" BackgroundColor="#162339" TextColor="#DCE8F7" CornerRadius="12" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="12,0">
+                <Label x:Name="PageEyebrowLabel" Text="SCHEDULE ROUTINE" FontSize="9" CharacterSpacing="1.6" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                <Label x:Name="PageTitleLabel" Text="New Task" FontSize="19" FontAttributes="Bold" TextColor="#F4F8FF" />
+            </VerticalStackLayout>
+            <Button x:Name="HeaderDeleteButton" Grid.Column="2" Text="Delete" Clicked="OnDeleteClicked" IsVisible="False" BackgroundColor="#361B26" TextColor="#FF8EA0" FontAttributes="Bold" FontSize="11" Padding="12,8" CornerRadius="10" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Scrollable Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,10,16,24" Spacing="16" MaximumWidthRequest="540" HorizontalOptions="Fill">
+                <!-- Inline Validation Banner -->
+                <Border x:Name="ErrorBanner" IsVisible="False" Background="#361822" Stroke="#FF7087" StrokeThickness="1.2" StrokeShape="RoundRectangle 14" Padding="14,10">
+                    <Label x:Name="ErrorLabel" Text="" FontSize="12" FontAttributes="Bold" TextColor="#FFB0BC" LineBreakMode="WordWrap" />
+                </Border>
+
+                <!-- 1. Title & Description -->
+                <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="TASK TITLE *" FontSize="10" CharacterSpacing="1.3" FontAttributes="Bold" TextColor="#9EB2CC" />
+                            <Entry x:Name="TitleEntry" Placeholder="e.g. Morning Run / Deep Study" PlaceholderColor="#5C718D" TextColor="#F4F8FF" BackgroundColor="#091221" FontSize="15" ClearButtonVisibility="WhileEditing" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="DESCRIPTION (OPTIONAL)" FontSize="10" CharacterSpacing="1.3" FontAttributes="Bold" TextColor="#9EB2CC" />
+                            <Editor x:Name="DescriptionEditor" Placeholder="Key focus notes or checklist..." PlaceholderColor="#5C718D" TextColor="#F4F8FF" BackgroundColor="#091221" AutoSize="TextChanges" MinimumHeightRequest="72" FontSize="13" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 2. Date & Reminder Start Time -->
+                <Border Background="#111A2B" Stroke="#3372D7FF" StrokeThickness="1.2" StrokeShape="RoundRectangle 20" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="🔔 SCHEDULED DATE &amp; REMINDER TIME" FontSize="10" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{DynamicResource AccentPrimary}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Date" FontSize="11" TextColor="#9EB2CC" />
+                                <DatePicker x:Name="TaskDatePicker" TextColor="#F4F8FF" BackgroundColor="#091221" Format="ddd, dd MMM" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Reminder Time" FontSize="11" TextColor="#9EB2CC" />
+                                <TimePicker x:Name="StartTimePicker" TextColor="#F4F8FF" BackgroundColor="#091221" Format="h:mm tt" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Quick Offset Pills -->
+                        <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                            <Button Text="⚡ +1m (Test)" Clicked="OnQuick1MinOffsetClicked" Margin="0,4,6,0" BackgroundColor="#162D4B" TextColor="#72D7FF" FontSize="11" FontAttributes="Bold" Padding="10,6" CornerRadius="10" />
+                            <Button Text="+5m" Clicked="OnQuick5MinOffsetClicked" Margin="0,4,6,0" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="11" Padding="10,6" CornerRadius="10" />
+                            <Button Text="+15m" Clicked="OnQuick15MinOffsetClicked" Margin="0,4,6,0" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="11" Padding="10,6" CornerRadius="10" />
+                            <Button Text="+1 Hour" Clicked="OnQuick1HourOffsetClicked" Margin="0,4,0,0" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="11" Padding="10,6" CornerRadius="10" />
+                        </FlexLayout>
+
+                        <Label Text="Android triggers an exact system alarm at this time. Work duration does NOT start until you press ACCEPT." FontSize="11" TextColor="#8AA3C0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 3. Task Duration -->
+                <Border Background="#111A2B" Stroke="#3349E1A3" StrokeThickness="1.2" StrokeShape="RoundRectangle 20" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="⏱️ WORK DURATION (STARTS ON ACCEPT)" FontSize="10" CharacterSpacing="1.3" FontAttributes="Bold" TextColor="#49E1A3" VerticalOptions="Center" />
+                            <Label x:Name="SelectedDurationBadge" Grid.Column="1" Text="30 min" FontSize="12" FontAttributes="Bold" TextColor="#49E1A3" />
+                        </Grid>
+
+                        <!-- Preset Duration Chips -->
+                        <FlexLayout x:Name="DurationChipsContainer" Wrap="Wrap" JustifyContent="Start">
+                            <Button Text="1m" Clicked="OnDurationChipClicked" CommandParameter="1" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="5m" Clicked="OnDurationChipClicked" CommandParameter="5" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="15m" Clicked="OnDurationChipClicked" CommandParameter="15" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="25m" Clicked="OnDurationChipClicked" CommandParameter="25" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="30m" Clicked="OnDurationChipClicked" CommandParameter="30" Margin="0,0,6,6" BackgroundColor="#162D4B" TextColor="#72D7FF" FontAttributes="Bold" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="45m" Clicked="OnDurationChipClicked" CommandParameter="45" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="60m" Clicked="OnDurationChipClicked" CommandParameter="60" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="90m" Clicked="OnDurationChipClicked" CommandParameter="90" Margin="0,0,6,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                            <Button Text="120m" Clicked="OnDurationChipClicked" CommandParameter="120" Margin="0,0,0,6" BackgroundColor="#162339" TextColor="#DCE8F7" FontSize="12" Padding="12,7" CornerRadius="10" />
+                        </FlexLayout>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="Or enter custom duration (minutes):" FontSize="12" TextColor="#9EB2CC" VerticalOptions="Center" />
+                            <Entry x:Name="CustomDurationEntry" Grid.Column="1" Text="30" Keyboard="Numeric" WidthRequest="76" HorizontalTextAlignment="Center" TextColor="#F4F8FF" BackgroundColor="#091221" TextChanged="OnCustomDurationTextChanged" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 4. Reminder Behavior, Priority & Repeat -->
+                <Border Background="#111A2B" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="REMINDER SETTINGS &amp; OPTIONS" FontSize="10" CharacterSpacing="1.3" FontAttributes="Bold" TextColor="#9EB2CC" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Repeat every 5 minutes if ignored" FontSize="13" FontAttributes="Bold" TextColor="#F4F8FF" />
+                                <Label Text="Stops automatically once ACCEPTED or SKIPPED." FontSize="11" TextColor="#8AA3C0" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="Repeat5MinSwitch" Grid.Column="1" IsToggled="True" OnColor="{DynamicResource AccentPrimary}" ThumbColor="#F4F8FF" />
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="RETRY WINDOW LIMIT" FontSize="10" CharacterSpacing="1.1" TextColor="#9EB2CC" />
+                            <Picker x:Name="RetryPolicyPicker" TextColor="#F4F8FF" BackgroundColor="#091221" SelectedIndex="0">
+                                <Picker.Items>
+                                    <x:String>Smart Window (At least 30 min)</x:String>
+                                    <x:String>Strict Task Duration Window</x:String>
+                                    <x:String>Extended Window (Up to 2 Hours)</x:String>
+                                    <x:String>Single Alert Only (No 5m repeat)</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="PRIORITY" FontSize="10" CharacterSpacing="1.1" TextColor="#9EB2CC" />
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Button x:Name="HighPriorityBtn" Grid.Column="0" Text="High" Clicked="OnPriorityClicked" CommandParameter="High" BackgroundColor="#162339" TextColor="#FF7087" FontSize="12" CornerRadius="10" Padding="8" />
+                                <Button x:Name="MedPriorityBtn" Grid.Column="1" Text="Medium" Clicked="OnPriorityClicked" CommandParameter="Medium" BackgroundColor="#2E291A" TextColor="#F9CB4B" FontAttributes="Bold" FontSize="12" CornerRadius="10" Padding="8" />
+                                <Button x:Name="LowPriorityBtn" Grid.Column="2" Text="Low" Clicked="OnPriorityClicked" CommandParameter="Low" BackgroundColor="#162339" TextColor="#72D7FF" FontSize="12" CornerRadius="10" Padding="8" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout x:Name="RepeatPatternSection" Spacing="4">
+                            <Label Text="REPEAT SCHEDULE" FontSize="10" CharacterSpacing="1.1" TextColor="#9EB2CC" />
+                            <Picker x:Name="RepeatPatternPicker" TextColor="#F4F8FF" BackgroundColor="#091221" SelectedIndex="0">
+                                <Picker.Items>
+                                    <x:String>One-time (Selected date only)</x:String>
+                                    <x:String>Daily (Next 7 days)</x:String>
+                                    <x:String>Weekdays (Mon–Fri)</x:String>
+                                    <x:String>Weekly (Same day next 7 weeks)</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Action Bar -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10" Padding="16,12,16,18" BackgroundColor="#091224">
+            <Button Text="Cancel" Clicked="OnCancelClicked" BackgroundColor="#162339" TextColor="#9EB2CC" FontAttributes="Bold" FontSize="13" Padding="18,13" CornerRadius="14" />
+            <Button x:Name="SaveButton" Grid.Column="1" Text="SAVE &amp; SCHEDULE REMINDER" Clicked="OnSaveClicked" BackgroundColor="{DynamicResource AccentPrimary}" TextColor="#050914" FontAttributes="Bold" FontSize="13" Padding="18,13" CornerRadius="14" />
+        </Grid>
+    </Grid>
+</ContentPage>
